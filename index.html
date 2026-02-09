@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine 💌</title>
+
+  <!-- Handwritten fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #e6d9ff;
+      --ink: #5b3a9a;
+      --card: rgba(255,255,255,.92);
+      --shadow: 0 20px 50px rgba(0,0,0,.12);
+      --heart: #9b6bff;
+    }
+
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--bg);
+      color: var(--ink);
+      overflow:hidden;
+      text-align:center;
+      font-family: "Patrick Hand", sans-serif;
+    }
+
+    .container{
+      background: var(--card);
+      padding: 34px 26px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      max-width: 480px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1{
+      margin: 0 0 16px 0;
+      font-size: 2.2rem;
+      font-family: "Pacifico", cursive;
+      color: #5a34b6;
+      font-weight: 400;
+    }
+
+    p{
+      margin: 0 0 18px 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    button{
+      padding: 12px 22px;
+      font-size: 1.15rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: "Patrick Hand", sans-serif;
+      font-weight: 700;
+      background: #cdb4ff;
+      color: #4b2e83;
+      transition: transform .12s ease;
+    }
+
+    button:active{ transform: scale(.97); }
+
+    .envelope{
+      font-size: 78px;
+      cursor:pointer;
+      margin-bottom: 10px;
+      transition: transform .2s ease;
+      user-select:none;
+    }
+
+    .envelope:hover{ transform: scale(1.08); }
+
+    .buttons{
+      display:none;
+      gap: 16px;
+      justify-content:center;
+      margin-top: 14px;
+      position: relative;
+      min-height: 54px;
+    }
+
+    .yes{
+      background: #b8f2e6;
+      color: #065f46;
+    }
+
+    .no{
+      background: #ffd6e0;
+      color: #9d174d;
+      position: relative;
+    }
+
+    .message{
+      display:none;
+      margin-top: 12px;
+    }
+
+    .big{
+      font-size: 2.2rem;
+      font-family: "Pacifico", cursive;
+      color: #5a34b6;
+    }
+
+    .small{
+      margin-top: 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #6b46c1;
+    }
+
+    .meme img{
+      width:100%;
+      border-radius:16px;
+      margin-top:14px;
+    }
+
+    .final-note{
+      margin-top: 14px;
+      font-size: 1.05rem;
+      color: #5b3a9a;
+      opacity: 0.95;
+    }
+
+    /* Floating hearts */
+    .heart{
+      position: fixed;
+      bottom: -20px;
+      left: var(--x);
+      font-size: var(--s);
+      color: var(--heart);
+      opacity: .75;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp var(--d) linear infinite;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.08));
+    }
+
+    @keyframes floatUp{
+      0%{ transform: translateY(0) translateX(0); opacity:0; }
+      10%{ opacity:.75; }
+      100%{ transform: translateY(-115vh) translateX(var(--drift)); opacity:0; }
+    }
+
+    /* Confetti */
+    .confetti{
+      position: fixed;
+      top: -10px;
+      left: var(--x);
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--c);
+      opacity: .95;
+      pointer-events:none;
+      z-index: 9998;
+      animation: confettiFall var(--t) linear forwards;
+    }
+
+    @keyframes confettiFall{
+      0%{ transform: translateY(-10px); }
+      100%{ transform: translateY(110vh); }
+    }
+
+    /* Polaroid + slide-in */
+    .polaroid {
+      width: 100%;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      border: 1px solid rgba(0,0,0,0.06);
+      transform: translateX(-24px);
+      opacity: 0;
+    }
+    .polaroid img{
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+    .polaroid .caption{
+      margin-top: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #5b3a9a;
+    }
+    .slide-in {
+      animation: slideIn 0.7s ease-out forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-24px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Divider line */
+    .divider{
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #cdb4ff, transparent);
+      margin: 18px auto;
+      border-radius: 2px;
+    }
+
+    /* See more button */
+    .see-more{
+      margin-top: 12px;
+      background: #ffd6e0;
+      color: #7c2d12;
+    }
+
+    /* Separate final part (your photo) */
+    .final-part{
+      display:none;
+      margin-top: 12px;
+    }
+
+    .back-btn{
+      margin-top: 14px;
+      background: #cdb4ff;
+      color: #4b2e83;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio id="bgm" preload="auto" playsinline>
+    <source src="mykindofwoman.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+
+    <!-- Stage 1 -->
+    <div id="stage1">
+      <div class="envelope" onclick="nextStage()">💌</div>
+      <p>Click the envelope</p>
+    </div>
+
+    <!-- Stage 2: Polaroid + Hello -->
+    <div id="stage2" style="display:none;">
+      <div class="polaroid" id="polaroidCard">
+        <img src="lover.jpg" alt="Her photo">
+        <div class="caption">Hi pwede po ba mag hello?</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 3 -->
+    <div id="stage3" style="display:none;">
+      <p>
+        Anong akala mo nakalimutan ko na i-ask ka to be my Valentine for this year?
+      </p>
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 4 -->
+    <div id="stage4" style="display:none;">
+      <p>
+        Busy lang pero hindi makakalimutan! Actually kahit naman sinabi mo saakin na hindi pa kita inask,
+        nagplan na talaga ako way before kung paano ka ask and unfortunately hindi natuloy yung mga prior plans ko 😔
+      </p>
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 5 -->
+    <div id="stage5" style="display:none;">
+      <p>
+        Pero syempre alam mo naman ako makakaisip ako ng way para magawa ang gusto kong gawin basta para sayo 😜
+      </p>
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 6 -->
+    <div id="stage6" style="display:none;">
+      <p>So here it goes</p>
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 7 -->
+    <div id="stage7" style="display:none;">
+      <p>1 question lang to so 1 answer lang okay! 😘</p>
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 8 -->
+    <div id="stage8" style="display:none;">
+      <p>Simple YES or NO lang naman</p>
+      <button onclick="nextStage()">Next</button>
+    </div>
+
+    <!-- Stage 9 -->
+    <div id="stage9" style="display:none;">
+      <h1>Will you be my Valentine? 💘</h1>
+      <div class="buttons" id="choiceButtons">
+        <button class="yes" onclick="sayYes()">Yes 💖</button>
+        <button class="no" id="noBtn">No 😅</button>
+      </div>
+    </div>
+
+    <!-- Final message (after Yes) -->
+    <div class="message" id="message">
+      <div class="big">Dapat lang!</div>
+      <div class="small">HEHEHEHEHE I LOVE YOU 💖</div>
+
+      <div class="meme">
+        <img src="yes.gif" alt="YES meme">
+      </div>
+
+      <div class="final-note">
+        <b>P.S.:</b> please take a screenshot and send it to me once you accept to be my Valentine this year (and for all the years to come 😉)
+      </div>
+
+      <button class="see-more" onclick="openFinalPart()">See more 👀</button>
+    </div>
+
+    <!-- Separate final part (your photo) -->
+    <div class="final-part" id="finalPart">
+      <div class="polaroid" id="mePolaroid">
+        <img src="itsme.jpg" alt="My photo">
+        <div class="caption">Swerte mo no kasi ako ka-date mo 🤭</div>
+      </div>
+
+      <button class="back-btn" onclick="backToMessage()">Back</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Floating hearts
+    function spawnHearts(count = 16){
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💜";
+        h.style.setProperty("--x", Math.random()*100 + "vw");
+        h.style.setProperty("--s", (14 + Math.random()*22) + "px");
+        h.style.setProperty("--d", (6 + Math.random()*8) + "s");
+        h.style.setProperty("--drift", (Math.random()*80 - 40) + "px");
+        h.style.animationDelay = (-Math.random()*10) + "s";
+        document.body.appendChild(h);
+      }
+    }
+    spawnHearts();
+
+    // Music
+    const bgm = document.getElementById("bgm");
+    async function playMusic(){
+      try{
+        bgm.load();
+        bgm.volume = 0.75;
+        await bgm.play();
+      }catch(e){}
+    }
+
+    // Confetti
+    function confettiBurst(pieces = 90){
+      const colors = ["#9b6bff","#cdb4ff","#ffd6e0","#b8f2e6"];
+      for(let i=0;i<pieces;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.setProperty("--x", Math.random()*100 + "vw");
+        c.style.setProperty("--c", colors[Math.floor(Math.random()*colors.length)]);
+        c.style.setProperty("--t", (2 + Math.random()*2) + "s");
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 4000);
+      }
+    }
+
+    // Stage control
+    let stage = 1;
+    function nextStage(){
+      document.getElementById("stage" + stage).style.display = "none";
+      stage++;
+      const next = document.getElementById("stage" + stage);
+      next.style.display = "block";
+
+      // Trigger slide-in on Stage 2 polaroid
+      if(stage === 2){
+        const card = document.getElementById("polaroidCard");
+        if(card){
+          card.classList.remove("slide-in");
+          void card.offsetWidth;
+          card.classList.add("slide-in");
+        }
+      }
+
+      if(stage === 9){
+        document.getElementById("choiceButtons").style.display = "flex";
+      }
+    }
+
+    function sayYes(){
+      document.getElementById("stage9").style.display = "none";
+      document.getElementById("message").style.display = "block";
+      confettiBurst(100);
+      playMusic();
+    }
+
+    // Playful No button
+    const noBtn = document.getElementById("noBtn");
+    function moveButton(){
+      const pad = 10;
+      const x = pad + Math.random() * (window.innerWidth - noBtn.offsetWidth - pad);
+      const y = pad + Math.random() * (window.innerHeight - noBtn.offsetHeight - pad);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.zIndex = 9999;
+    }
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    // Separate final part open/close
+    function openFinalPart(){
+      document.getElementById("message").style.display = "none";
+      const fp = document.getElementById("finalPart");
+      fp.style.display = "block";
+
+      // Slide-in your polaroid
+      const meCard = document.getElementById("mePolaroid");
+      if(meCard){
+        meCard.classList.remove("slide-in");
+        void meCard.offsetWidth;
+        meCard.classList.add("slide-in");
+      }
+    }
+
+    function backToMessage(){
+      document.getElementById("finalPart").style.display = "none";
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+</body>
+</html>
